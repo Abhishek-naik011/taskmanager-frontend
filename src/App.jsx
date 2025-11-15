@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
 
 function App() {
@@ -8,9 +7,9 @@ function App() {
 
   useEffect(() => {
     fetch(`${BACKEND}/tasks`)
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setTasks)
-      .catch(err => console.error("Fetch tasks error:", err));
+      .catch((err) => console.error("Fetch tasks error:", err));
   }, []);
 
   const addTask = async () => {
@@ -22,7 +21,7 @@ function App() {
         body: JSON.stringify({ text: newTask }),
       });
       const data = await res.json();
-      setTasks(prev => [data, ...prev]);
+      setTasks((prev) => [data, ...prev]);
       setNewTask("");
     } catch (err) {
       console.error("Add task error:", err);
@@ -32,7 +31,7 @@ function App() {
   const deleteTask = async (id) => {
     try {
       await fetch(`${BACKEND}/tasks/${id}`, { method: "DELETE" });
-      setTasks(prev => prev.filter(t => t.id !== id));
+      setTasks((prev) => prev.filter((t) => t.id !== id));
     } catch (err) {
       console.error("Delete task error:", err);
     }
@@ -42,7 +41,6 @@ function App() {
     <div className="flex flex-col items-center justify-start min-h-screen bg-gray-100 p-8">
       <div className="w-full max-w-md">
         <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">Task Manager</h1>
-
         <div className="flex mb-4">
           <input
             value={newTask}
@@ -54,9 +52,8 @@ function App() {
             Add
           </button>
         </div>
-
         <ul>
-          {tasks.map(task => (
+          {tasks.map((task) => (
             <li key={task.id} className="flex justify-between items-center bg-white p-3 rounded shadow mb-2">
               <span>{task.text}</span>
               <button onClick={() => deleteTask(task.id)} className="text-red-500 font-bold hover:text-red-700">✕</button>
@@ -67,5 +64,4 @@ function App() {
     </div>
   );
 }
-
 export default App;
